@@ -12,7 +12,7 @@ from .config import TOKEN_FILE, load_config, load_token, save_config
 from .window import GREY, RED, single_instance, start_ui
 from .yadisk import YaDisk
 
-TITLE = "Фотокамера → ПК: настройки"
+TITLE = "ydclnt: настройки"
 GREEN = "#23803a"
 REGISTER_URL = "https://oauth.yandex.ru/client/new/"
 LAYOUTS = {"flat": "всё в одну папку, имена как на Диске",

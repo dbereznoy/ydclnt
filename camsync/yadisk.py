@@ -11,7 +11,7 @@ import urllib.request
 from pathlib import Path
 
 API = "https://cloud-api.yandex.net/v1/disk"
-USER_AGENT = "yadisk-camera-sync/0.1"
+USER_AGENT = "ydclnt/0.1"
 CHUNK = 1 << 20
 
 

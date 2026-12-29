@@ -66,7 +66,7 @@ class TrayApp:
         self.wake = threading.Event()
         self.quit = threading.Event()
         self.cancel = threading.Event()
-        self.icon = pystray.Icon(APP_NAME, make_icon("idle"), "Фотокамера → ПК", menu=self._menu())
+        self.icon = pystray.Icon(APP_NAME, make_icon("idle"), "ydclnt", menu=self._menu())
 
     def _menu(self) -> Menu:
         return Menu(
@@ -97,12 +97,12 @@ class TrayApp:
             self.status, self.detail = status, detail
         if changed:
             self.icon.icon = make_icon(status)
-        self.icon.title = f"Фотокамера → ПК\n{STATUS_TEXT[status]}: {detail}"[:127]
+        self.icon.title = f"ydclnt\n{STATUS_TEXT[status]}: {detail}"[:127]
         self.icon.update_menu()
 
     def _notify(self, text: str) -> None:
         try:
-            self.icon.notify(text, "Фотокамера → ПК")
+            self.icon.notify(text, "ydclnt")
         except Exception:  # notifications are best-effort
             pass
 
@@ -221,8 +221,8 @@ def main() -> None:
     # single instance
     ctypes.windll.kernel32.CreateMutexW(None, False, f"Local\\{APP_NAME}")
     if ctypes.windll.kernel32.GetLastError() == 183:  # ERROR_ALREADY_EXISTS
-        ctypes.windll.user32.MessageBoxW(None, "Синхронизация «Фотокамера → ПК» уже запущена (см. трей).",
-                                         "Фотокамера → ПК", 0x40)
+        ctypes.windll.user32.MessageBoxW(None, "ydclnt уже запущен (см. трей).",
+                                         "ydclnt", 0x40)
         return
     log.info("Запуск")
     try:

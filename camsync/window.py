@@ -23,7 +23,7 @@ from .icons import make_icon
 
 Image.MAX_IMAGE_PIXELS = None  # our own photos: 108 MP and larger shots are normal
 
-TITLE = "Фотокамера → ПК: журнал"
+TITLE = "ydclnt: журнал"
 MONTHS = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
 GREY, RED, PHOTO_BG, VIDEO_BG = "#666666", "#b42318", "#dce6ef", "#dcebe4"
 
