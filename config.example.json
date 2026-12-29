@@ -1,0 +1,12 @@
+{
+  "client_id": "8a2c38f3a1b948fb906458a1f74e6c16",
+  "token_file": "data/token.json",
+  "remote_path": "disk:/Фотокамера",
+  "local_path": "",
+  "layout": "flat",
+  "video_time": "local",
+  "interval_minutes": 15,
+  "parallel_downloads": 10,
+  "min_free_gb": 5,
+  "dedupe_existing": true
+}
