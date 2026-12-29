@@ -10,8 +10,10 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from . import __version__
+
 API = "https://cloud-api.yandex.net/v1/disk"
-USER_AGENT = "ydclnt/0.1"
+USER_AGENT = f"ydclnt/{__version__}"
 CHUNK = 1 << 20
 
 

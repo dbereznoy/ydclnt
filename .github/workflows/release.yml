@@ -1,0 +1,22 @@
+# Pushing a tag such as v1.0.0 creates a GitHub release with ydclnt.zip attached.
+# The release notes are the section of CHANGELOG.md for that version.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="## $version" '$0 == v {on=1; next} /^## / {on=0} on' CHANGELOG.md > /tmp/notes.md
+          test -s /tmp/notes.md
+          git archive --format=zip --prefix=ydclnt/ -o /tmp/ydclnt.zip HEAD -- . ':!.github'
+          gh release create "$GITHUB_REF_NAME" /tmp/ydclnt.zip --verify-tag --title "ydclnt $version" --notes-file /tmp/notes.md
